@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="morning">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zafira Wonderland — Royal Fairytale Theme Park & Enchanted Gardens</title>
+    <meta name="description"
+        content="Jelajahi negeri dongeng Zafira Wonderland: kastil Eropa megah, 5 kerajaan tematik, 24+ wahana keluarga, hujan salju, dan Castle Symphony Light Show." />
+
+    <!-- Google Fonts: Luxury Editorial Pairing -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN (Utility Layer) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Cinzel Decorative"', '"Cormorant Garamond"', 'serif'],
+                        editorial: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
+                        accent: ['"Playfair Display"', 'serif'],
+                        body: ['"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Zafira Wonderland Custom Design System -->
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/themes.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/luxury-overhaul.css" />
+</head>
+
+<body class="font-body antialiased selection:bg-amber-200/40">
+
+    <!-- ======================================================================
+       0. AMBIENT PARTICLE CANVAS (Kelopak Bunga / Lentera Senja / Bintang)
+       ====================================================================== -->
+    <canvas id="atmosphereCanvas" class="fixed inset-0 w-full h-full pointer-events-none"
+        style="z-index: var(--z-canvas);" aria-hidden="true"></canvas>
+
+    <!-- ======================================================================
+       1. PRELOADER — GERBANG ISTANA TERBELAH
+       ====================================================================== -->
+    <div id="royalPreloader" class="preloader-gate fixed inset-0 flex items-center justify-center overflow-hidden"
+        style="z-index: var(--z-preloader);" aria-label="Memuat Zafira Wonderland">
+        <!-- Pintu Kiri -->
+        <div class="gate-left absolute inset-y-0 left-0 w-1/2 flex items-center justify-end pr-6 border-r"
+            style="background: linear-gradient(135deg, #0b1026 0%, #151e42 100%); border-color: rgba(229, 193, 112, 0.35);">
+            <div class="w-40 h-40 rounded-full border border-amber-300/20 opacity-60"></div>
+        </div>
+
+        <!-- Pintu Kanan -->
+        <div class="gate-right absolute inset-y-0 right-0 w-1/2 flex items-center justify-start pl-6 border-l"
+            style="background: linear-gradient(225deg, #0b1026 0%, #151e42 100%); border-color: rgba(229, 193, 112, 0.35);">
+            <div class="w-40 h-40 rounded-full border border-amber-300/20 opacity-60"></div>
+        </div>
+
+        <!-- Crest Tengah -->
+        <div id="preloaderCrest" class="relative z-10 text-center px-6 transition-all duration-500">
+            <div
+                class="mx-auto w-20 h-20 mb-5 flex items-center justify-center rounded-full border border-amber-300/50 bg-[#0b1026]/80 shadow-2xl">
+                <svg viewBox="0 0 64 64" class="w-11 h-11 text-[#e5c170] animate-lantern" fill="none"
+                    stroke="currentColor" stroke-width="1.8">
+                    <path d="M12 46L16 22L26 32L32 14L38 32L48 22L52 46H12Z" stroke-linejoin="round" />
+                    <circle cx="32" cy="12" r="2.5" fill="currentColor" />
+                    <circle cx="15" cy="20" r="2" fill="currentColor" />
+                    <circle cx="49" cy="20" r="2" fill="currentColor" />
+                    <path d="M12 50H52" stroke-linecap="round" />
+                </svg>
+            </div>
+            <p class="font-display text-2xl sm:text-3xl tracking-widest text-gold-foil">
+                Zafira Wonderland
+            </p>
+            <p class="mt-2 text-xs uppercase tracking-[0.32em] text-amber-100/70">
+                Opening the Royal Gates…
+            </p>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+       2. STICKY LUXURY NAVBAR
+       ====================================================================== -->
+    <header id="mainNavbar" class="fixed top-0 inset-x-0 transition-all duration-500"
+        style="z-index: var(--z-navbar); height: var(--nav-height);">
+        <div class="h-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-4 border-b transition-all duration-500"
+            style="background: var(--nav-bg); backdrop-filter: var(--blur-md); -webkit-backdrop-filter: var(--blur-md); border-color: var(--nav-border);">
+            <!-- Brand Logo -->
+            <a href="#hero" class="flex items-center gap-3 group shrink-0">
+                <span
+                    class="w-10 h-10 rounded-full flex items-center justify-center border transition-transform duration-300 group-hover:scale-105"
+                    style="border-color: var(--border-gold); background: var(--gradient-gold-soft); color: var(--accent-gold);">
+                    <svg viewBox="0 0 36 36" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M7 26L9.5 13L15 18.5L18 8L21 18.5L26.5 13L29 26H7Z" stroke-linejoin="round" />
+                        <path d="M7 29.5H29" stroke-linecap="round" />
+                    </svg>
+                </span>
+                <div class="leading-tight">
+                    <span class="block font-display text-base sm:text-lg tracking-wider"
+                        style="color: var(--text-primary);">
+                        Zafira
+                    </span>
+                    <span class="block text-[10px] uppercase tracking-[0.28em]" style="color: var(--accent-gold);">
+                        Wonderland
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium" aria-label="Navigasi Utama">
+                <a href="#lands" class="nav-link transition-colors hover:text-[var(--accent-gold)]"
+                    style="color: var(--text-secondary);">Kerajaan</a>
+                <a href="#park-map" class="nav-link transition-colors hover:text-[var(--accent-gold)]"
+                    style="color: var(--text-secondary);">Peta Taman</a>
+                <a href="#attractions" class="nav-link transition-colors hover:text-[var(--accent-gold)]"
+                    style="color: var(--text-secondary);">Wahana</a>
+                <a href="#shows" class="nav-link transition-colors hover:text-[var(--accent-gold)]"
+                    style="color: var(--text-secondary);">Parade & Show</a>
+                <a href="#gallery" class="nav-link transition-colors hover:text-[var(--accent-gold)]"
+                    style="color: var(--text-secondary);">Galeri</a>
+                <a href="#dining" class="nav-link transition-colors hover:text-[var(--accent-gold)]"
+                    style="color: var(--text-secondary);">Kuliner</a>
+            </nav>
+
+            <!-- Right Controls: 3-State Atmosphere Switcher + CTA -->
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <!-- Atmosphere Switcher Pill -->
+                <div id="atmosphereSwitcher" class="hidden sm:flex items-center p-1 rounded-full border"
+                    style="background: var(--surface-card); border-color: var(--border-card);" role="group"
+                    aria-label="Pilih suasana waktu">
+                    <button type="button" data-set-theme="morning"
+                        class="theme-btn px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition-all"
+                        title="Enchanted Morning">
+                        <span>☀️</span><span class="hidden xl:inline">Pagi</span>
+                    </button>
+                    <button type="button" data-set-theme="dusk"
+                        class="theme-btn px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition-all"
+                        title="Golden Dusk">
+                        <span>🌅</span><span class="hidden xl:inline">Senja</span>
+                    </button>
+                    <button type="button" data-set-theme="twilight"
+                        class="theme-btn px-3 py-1.5 rounded-full text-xs font-medium flex items-center gap-1.5 transition-all"
+                        title="Royal Twilight">
+                        <span>🌙</span><span class="hidden xl:inline">Malam</span>
+                    </button>
+                </div>
+
+                <!-- Primary Ticket Button -->
+                <a href="#tickets" class="btn-royal-primary !py-2.5 !px-5 !text-xs sm:!text-sm hidden md:inline-flex">
+                    <span>Pesan Tiket</span>
+                    <span aria-hidden="true">→</span>
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" type="button"
+                    class="lg:hidden w-10 h-10 rounded-full border flex items-center justify-center transition-colors"
+                    style="border-color: var(--border-card); background: var(--surface-card); color: var(--text-primary);"
+                    aria-label="Buka menu navigasi" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M4 7H20M4 12H20M4 17H20" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="fixed inset-0 lg:hidden opacity-0 pointer-events-none transition-opacity duration-300"
+        style="z-index: var(--z-drawer);" aria-hidden="true">
+        <div id="mobileDrawerBackdrop" class="absolute inset-0"
+            style="background: var(--surface-overlay); backdrop-filter: blur(6px);"></div>
+        <aside id="mobileDrawerPanel"
+            class="absolute top-0 right-0 h-full w-[82%] max-w-sm p-7 flex flex-col justify-between translate-x-full transition-transform duration-300 border-l"
+            style="background: var(--bg-elevated); border-color: var(--border-gold);">
+            <div>
+                <div class="flex items-center justify-between pb-6 border-b"
+                    style="border-color: var(--border-subtle);">
+                    <div>
+                        <p class="font-display text-lg" style="color: var(--text-primary);">Zafira Wonderland</p>
+                        <p class="text-[11px] uppercase tracking-[0.22em]" style="color: var(--accent-gold);">Royal Menu
+                        </p>
+                    </div>
+                    <button id="mobileDrawerClose" type="button"
+                        class="w-9 h-9 rounded-full border flex items-center justify-center"
+                        style="border-color: var(--border-card); color: var(--text-primary);"
+                        aria-label="Tutup menu">✕</button>
+                </div>
+
+                <nav class="mt-7 flex flex-col gap-4 text-base font-medium">
+                    <a href="#lands" class="mobile-nav-link py-1.5" style="color: var(--text-primary);">🏰 5 Kerajaan
+                        Tematik</a>
+                    <a href="#park-map" class="mobile-nav-link py-1.5" style="color: var(--text-primary);">🗺️ Peta
+                        Taman Interaktif</a>
+                    <a href="#attractions" class="mobile-nav-link py-1.5" style="color: var(--text-primary);">🎢 Katalog
+                        Wahana</a>
+                    <a href="#shows" class="mobile-nav-link py-1.5" style="color: var(--text-primary);">✨ Parade & Show
+                        Harian</a>
+                    <a href="#tickets" class="mobile-nav-link py-1.5" style="color: var(--text-primary);">🎟️ Harga
+                        Tiket & Paket</a>
+                    <a href="#gallery" class="mobile-nav-link py-1.5" style="color: var(--text-primary);">📸 Galeri
+                        Siang & Malam</a>
+                    <a href="#dining" class="mobile-nav-link py-1.5" style="color: var(--text-primary);">🫖 Kuliner
+                        Kerajaan</a>
+                </nav>
+
+                <!-- Mobile Atmosphere Switcher -->
+                <div class="mt-8 pt-6 border-t" style="border-color: var(--border-subtle);">
+                    <p class="text-xs uppercase tracking-[0.2em] mb-3" style="color: var(--text-muted);">Suasana
+                        Kerajaan</p>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" data-set-theme="morning"
+                            class="theme-btn py-2 rounded-xl border text-xs font-medium"
+                            style="border-color: var(--border-card);">☀️ Pagi</button>
+                        <button type="button" data-set-theme="dusk"
+                            class="theme-btn py-2 rounded-xl border text-xs font-medium"
+                            style="border-color: var(--border-card);">🌅 Senja</button>
+                        <button type="button" data-set-theme="twilight"
+                            class="theme-btn py-2 rounded-xl border text-xs font-medium"
+                            style="border-color: var(--border-card);">🌙 Malam</button>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#tickets" class="btn-royal-primary w-full mobile-nav-link">
+                <span>Pesan Tiket Sekarang</span>
+            </a>
+        </aside>
+    </div>
+
+    <!-- ======================================================================
+       MAIN CONTENT WRAPPER
+       ====================================================================== -->
+    <main class="relative" style="z-index: var(--z-base);">
+
+        <!-- ====================================================================
+         3. CINEMATIC HERO SECTION
+         ==================================================================== -->
+        <!-- ====================================================================
+     3. FULL-BLEED CINEMATIC HERO (Editorial Fairytale Upgrade)
+     ==================================================================== -->
+        <section id="hero" class="relative min-h-[100svh] w-full flex flex-col justify-end overflow-hidden">
+            <!-- Full-bleed Background Image -->
+            <div class="absolute inset-0">
+                <!-- Ganti bagian <img id="heroCastleImage" ... /> di section #hero -->
+                <img id="heroCastleImage" src="images/hero-castle.jpeg" alt="Grand Zafira Castle"
+                    class="w-full h-full object-cover object-center scale-105 transition-transform duration-[1400ms]" />
+                <!-- Cinematic Layered Vignette -->
+                <div class="absolute inset-0" style="background:
+        linear-gradient(180deg, rgba(6, 10, 24, 0.58) 0%, rgba(6, 10, 24, 0.12) 42%, rgba(6, 10, 24, 0.88) 100%),
+        radial-gradient(circle at 50% 40%, transparent 25%, rgba(6, 10, 24, 0.45) 100%);"></div>
+            </div>
+
+            <!-- Editorial Center-Bottom Headline -->
+            <div class="relative z-10 max-w-[1380px] w-full mx-auto px-6 sm:px-10 lg:px-14 pb-12 sm:pb-16 pt-36">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+                    <div class="max-w-3xl text-left">
+                        <div class="inline-flex items-center gap-3 mb-5">
+                            <span class="w-10 h-[1px] bg-[#e5c170]"></span>
+                            <span class="text-[11px] uppercase tracking-[0.34em] text-[#f5dfb0] font-medium">
+                                Royal Fairytale Kingdom · 12 Hektare
+                            </span>
+                        </div>
+
+                        <h1 class="font-editorial font-normal text-white tracking-[-0.02em]"
+                            style="font-size: clamp(3.2rem, 7vw, 6.8rem); line-height: 0.96;">
+                            Where <em class="italic text-[#f5dfb0]">Fairytales</em><br />
+                            Breathe &amp; Glow.
+                        </h1>
+
+                        <p class="mt-6 max-w-lg text-sm sm:text-base text-white/80 leading-relaxed font-light">
+                            Kastil Eropa setinggi 42 meter, lima kerajaan tematik, hujan salju abadi setiap jam, dan
+                            pertunjukan cahaya malam yang dirancang untuk satu hari tak terlupakan.
+                        </p>
+
+                        <div class="mt-8 flex flex-wrap items-center gap-4">
+                            <a href="#tickets" class="btn-royal-primary">
+                                <span>Pesan Tiket &amp; Pass</span>
+                            </a>
+                            <a href="#park-map"
+                                class="inline-flex items-center gap-3 px-6 py-3.5 text-xs uppercase tracking-[0.22em] text-white border-b border-white/40 hover:border-[#f5dfb0] hover:text-[#f5dfb0] transition-all">
+                                <span>Jelajahi Kerajaan</span>
+                                <span>→</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Minimal Luxury Info Dock -->
+                    <div
+                        class="lg:text-right border-t lg:border-t-0 lg:border-l border-white/20 pt-5 lg:pt-0 lg:pl-8 shrink-0 space-y-4">
+                        <div>
+                            <p class="text-[10px] uppercase tracking-[0.28em] text-[#f5dfb0]/80">Buka Hari Ini</p>
+                            <p id="heroHoursText" class="text-white font-editorial text-2xl tabular-nums">09.00 – 18.00
+                                WIB</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] uppercase tracking-[0.28em] text-[#f5dfb0]/80">Pertunjukan Berikutnya
+                            </p>
+                            <p id="heroNextShowTitle" class="text-white font-editorial italic text-xl">Castle Symphony
+                                Show</p>
+                            <p id="heroNextShowTime" class="text-xs text-white/65 tabular-nums">19.30 WIB · Royal
+                                Courtyard</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+         4. LIVE OPERATIONAL BAR
+         ==================================================================== -->
+        <section class="border-y" style="background: var(--bg-secondary); border-color: var(--border-subtle);"
+            aria-label="Informasi Operasional Langsung">
+            <div
+                class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-sm">
+                <div class="flex items-center gap-3.5">
+                    <span class="text-xl">🕒</span>
+                    <div>
+                        <p class="text-[11px] uppercase tracking-[0.18em]" style="color: var(--text-muted);">Weekday</p>
+                        <p class="font-semibold tabular-nums" style="color: var(--text-primary);">09.00 – 18.00 WIB</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3.5">
+                    <span class="text-xl">🎆</span>
+                    <div>
+                        <p class="text-[11px] uppercase tracking-[0.18em]" style="color: var(--text-muted);">Weekend
+                            &amp; Light Show</p>
+                        <p class="font-semibold tabular-nums" style="color: var(--text-primary);">08.00 – 21.00 WIB</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3.5">
+                    <span class="text-xl">❄️</span>
+                    <div>
+                        <p class="text-[11px] uppercase tracking-[0.18em]" style="color: var(--text-muted);">Hujan Salju
+                            Berikutnya</p>
+                        <p class="font-semibold tabular-nums" style="color: var(--text-primary);">Setiap Jam Genap</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3.5">
+                    <span class="text-xl">📍</span>
+                    <div>
+                        <p class="text-[11px] uppercase tracking-[0.18em]" style="color: var(--text-muted);">Akses &amp;
+                            Parkir</p>
+                        <p class="font-semibold" style="color: var(--text-primary);">Bus Pariwisata &amp; Mobil Luas</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+         5. SECTION 5 KERAJAAN TEMATIK (Hydrated by JS)
+         ==================================================================== -->
+        <section id="lands" class="relative" style="padding: var(--section-pad-y) var(--section-pad-x);">
+            <div class="max-w-[1380px] mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                    <p class="eyebrow-royal mb-4">Explore The Kingdom</p>
+                    <h2 class="font-display font-bold"
+                        style="font-size: var(--text-2xl); line-height: var(--leading-snug); color: var(--text-primary);">
+                        Lima Kerajaan <span class="text-gold-foil">Tematik</span>
+                    </h2>
+                    <p class="mt-4 text-base leading-relaxed" style="color: var(--text-secondary);">
+                        Setiap sudut Zafira Wonderland dirancang layaknya babak dalam buku dongeng — berpindah dari
+                        taman bunga musim semi ke desa salju abadi hanya dalam beberapa langkah.
+                    </p>
+                </div>
+
+                <!-- Grid Kartu 5 Zona (Diisi otomatis dari js/data.js) -->
+                <div id="landsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                    <!-- Di-render dinamis oleh js/interactions.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- LANJUT TAHAP 5 -->
+        <!-- ====================================================================
+         6. INTERACTIVE STORYBOOK PARK MAP (SVG Custom)
+         ==================================================================== -->
+        <section id="park-map" class="relative border-y"
+            style="padding: var(--section-pad-y) var(--section-pad-x); background: var(--bg-secondary); border-color: var(--border-subtle);">
+            <div class="max-w-[1380px] mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                    <p class="eyebrow-royal mb-4">Interactive Kingdom Map</p>
+                    <h2 class="font-display font-bold"
+                        style="font-size: var(--text-2xl); line-height: var(--leading-snug); color: var(--text-primary);">
+                        Peta <span class="text-gold-foil">Kerajaan Zafira</span>
+                    </h2>
+                    <p class="mt-4 text-base leading-relaxed" style="color: var(--text-secondary);">
+                        Klik salah satu pin kerajaan di bawah untuk melihat wahana unggulan, fasilitas terdekat, dan
+                        perkiraan keramaian.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    <!-- Interactive SVG Map Panel -->
+                    <div
+                        class="lg:col-span-8 royal-glass rounded-3xl p-4 sm:p-6 relative overflow-hidden min-h-[380px] flex items-center justify-center reveal">
+                        <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border"
+                            style="border-color: var(--border-card); background: var(--bg-tertiary);">
+                            <!-- Stylized Fairytale Terrain SVG -->
+                            <svg viewBox="0 0 1000 625" class="w-full h-full"
+                                aria-label="Peta interaktif 5 zona Zafira Wonderland">
+                                <defs>
+                                    <radialGradient id="lakeGrad" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#8ec5e8" stop-opacity="0.72" />
+                                        <stop offset="100%" stop-color="#3c6fa3" stop-opacity="0.52" />
+                                    </radialGradient>
+                                    <linearGradient id="pathGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#c9a24e" stop-opacity="0.45" />
+                                        <stop offset="50%" stop-color="#e5c170" stop-opacity="0.8" />
+                                        <stop offset="100%" stop-color="#c9a24e" stop-opacity="0.45" />
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Decorative Contour Hills -->
+                                <ellipse cx="500" cy="310" rx="460" ry="265" fill="none" stroke="var(--border-gold)"
+                                    stroke-width="1" stroke-dasharray="6 8" opacity="0.55" />
+                                <ellipse cx="500" cy="310" rx="340" ry="185" fill="none" stroke="var(--border-gold)"
+                                    stroke-width="1" opacity="0.35" />
+
+                                <!-- Swan Lake -->
+                                <path
+                                    d="M180,350 C220,280 340,280 360,350 C380,415 280,455 215,430 C165,410 155,385 180,350 Z"
+                                    fill="url(#lakeGrad)" />
+
+                                <!-- Connecting Golden Trails -->
+                                <path
+                                    d="M500,212 C420,260 320,285 240,325 M240,325 C245,390 255,425 280,462 M500,212 C600,255 680,285 760,338 M500,212 C580,190 650,180 720,175 M720,175 C740,225 752,280 760,338 M280,462 C440,490 620,445 760,338"
+                                    fill="none" stroke="url(#pathGold)" stroke-width="6" stroke-linecap="round"
+                                    stroke-dasharray="10 10" />
+
+                                <!-- Compass Rose -->
+                                <g transform="translate(900, 90)" opacity="0.65" stroke="var(--accent-gold)" fill="none"
+                                    stroke-width="1.5">
+                                    <circle cx="0" cy="0" r="30" />
+                                    <path d="M0,-24 L6,0 L0,24 L-6,0 Z" fill="var(--accent-gold)" fill-opacity="0.25" />
+                                    <path d="M-24,0 L0,-6 L24,0 L0,6 Z" />
+                                    <text x="0" y="-36" text-anchor="middle" fill="var(--accent-gold)" font-size="11"
+                                        font-family="Plus Jakarta Sans" stroke="none">U</text>
+                                </g>
+
+                                <!-- Entrance Marker -->
+                                <g transform="translate(500, 565)">
+                                    <rect x="-112" y="-19" width="224" height="36" rx="18" fill="#0d142e"
+                                        stroke="#e5c170" stroke-width="1.5" />
+                                    <text x="0" y="3" text-anchor="middle" fill="#f5dfb0" font-size="12"
+                                        font-weight="600" font-family="Plus Jakarta Sans">
+                                        🚪 Gerbang Utama Kerajaan
+                                    </text>
+                                </g>
+                            </svg>
+
+                            <!-- Dynamic Map Pins Container (Rendered by JS) -->
+                            <div id="mapPinsContainer" class="absolute inset-0"></div>
+                        </div>
+                    </div>
+
+                    <!-- Selected Land Detail Drawer Card -->
+                    <div class="lg:col-span-4 royal-glass rounded-3xl p-7 flex flex-col justify-between reveal delay-2">
+                        <div id="mapDetailContent">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium border mb-4"
+                                style="border-color: var(--border-gold); color: var(--accent-gold);">
+                                <span>📍</span><span id="mapDetailCrowd">Keramaian: Ramai</span>
+                            </div>
+                            <div class="flex items-center gap-3 mb-3">
+                                <span id="mapDetailIcon" class="text-3xl">🏰</span>
+                                <h3 id="mapDetailName" class="font-display font-bold text-2xl leading-snug"
+                                    style="color: var(--text-primary);">
+                                    Royal Castle Courtyard
+                                </h3>
+                            </div>
+                            <p id="mapDetailTagline" class="font-editorial italic text-lg mb-3"
+                                style="color: var(--accent-gold);">
+                                Jantung negeri dongeng tempat kastil utama berdiri megah.
+                            </p>
+                            <p id="mapDetailDesc" class="text-sm leading-relaxed mb-6"
+                                style="color: var(--text-secondary);">
+                                Alun-alun batu bergaya Eropa klasik dengan menara kastil setinggi 42 meter, air mancur
+                                musik, parade kerajaan, serta galeri mahkota.
+                            </p>
+
+                            <div class="mb-5">
+                                <p class="text-[11px] uppercase tracking-[0.2em] mb-2.5"
+                                    style="color: var(--text-muted);">Wahana Unggulan</p>
+                                <div id="mapDetailHighlights" class="flex flex-wrap gap-2"></div>
+                            </div>
+
+                            <div>
+                                <p class="text-[11px] uppercase tracking-[0.2em] mb-2.5"
+                                    style="color: var(--text-muted);">Fasilitas Zona</p>
+                                <div id="mapDetailFacilities" class="flex flex-wrap gap-2"></div>
+                            </div>
+                        </div>
+
+                        <div class="pt-6 mt-6 border-t" style="border-color: var(--border-subtle);">
+                            <a href="#attractions" class="btn-royal-ghost w-full !py-3 !text-xs">
+                                <span>Lihat Semua Wahana di Zona Ini →</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+         7. ATTRACTIONS & RIDES CATALOG (Filterable + Modal Detail)
+         ==================================================================== -->
+        <section id="attractions" style="padding: var(--section-pad-y) var(--section-pad-x);">
+            <div class="max-w-[1380px] mx-auto">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+                    <div class="max-w-2xl">
+                        <p class="eyebrow-royal mb-4">Attractions &amp; Wonders</p>
+                        <h2 class="font-display font-bold"
+                            style="font-size: var(--text-2xl); line-height: var(--leading-snug); color: var(--text-primary);">
+                            Wahana &amp; <span class="text-gold-foil">Atraksi Unggulan</span>
+                        </h2>
+                        <p class="mt-3 text-base" style="color: var(--text-secondary);">
+                            Filter berdasarkan profil pengunjung Anda untuk merancang hari liburan yang paling sempurna.
+                        </p>
+                    </div>
+
+                    <!-- Filter Pills -->
+                    <div id="attractionFilters" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter wahana">
+                        <button type="button" data-filter="all"
+                            class="filter-pill is-active px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all">
+                            ✨ Semua
+                        </button>
+                        <button type="button" data-filter="anak"
+                            class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all">
+                            🧸 Ramah Anak
+                        </button>
+                        <button type="button" data-filter="keluarga"
+                            class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all">
+                            👨‍👩‍👧 Keluarga
+                        </button>
+                        <button type="button" data-filter="ekstrem"
+                            class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all">
+                            🎢 Ekstrem
+                        </button>
+                        <button type="button" data-filter="foto"
+                            class="filter-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all">
+                            📸 Spot Foto
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Attractions Grid (Rendered dynamically by JS) -->
+                <div id="attractionsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+         8. DAILY PARADE & LIVE SHOW TIMELINE
+         ==================================================================== -->
+        <section id="shows" class="border-y"
+            style="padding: var(--section-pad-y) var(--section-pad-x); background: var(--bg-secondary); border-color: var(--border-subtle);">
+            <div class="max-w-[1160px] mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                    <p class="eyebrow-royal mb-4">Daily Enchantment Schedule</p>
+                    <h2 class="font-display font-bold"
+                        style="font-size: var(--text-2xl); line-height: var(--leading-snug); color: var(--text-primary);">
+                        Jadwal Parade &amp; <span class="text-gold-foil">Pertunjukan</span>
+                    </h2>
+                    <p class="mt-4 text-base" style="color: var(--text-secondary);">
+                        Jangan lewatkan momen magis dari upacara pembukaan gerbang pagi hingga Castle Symphony Light
+                        Show di malam hari.
+                    </p>
+                </div>
+
+                <!-- Timeline Container (Rendered dynamically by JS) -->
+                <div id="showsTimeline" class="space-y-4"></div>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+         9. INTERACTIVE TICKET, GROUP PASS & ADD-ON CALCULATOR
+         ==================================================================== -->
+        <section id="tickets" style="padding: var(--section-pad-y) var(--section-pad-x);">
+            <div class="max-w-[1380px] mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                    <p class="eyebrow-royal mb-4">Royal Passes &amp; Booking</p>
+                    <h2 class="font-display font-bold"
+                        style="font-size: var(--text-2xl); line-height: var(--leading-snug); color: var(--text-primary);">
+                        Tiket Masuk &amp; <span class="text-gold-foil">Paket Rombongan</span>
+                    </h2>
+                    <p class="mt-4 text-base" style="color: var(--text-secondary);">
+                        Pilih jenis pass, tanggal kunjungan, dan tambahan pengalaman. Total harga otomatis terhitung dan
+                        siap dipesan via WhatsApp.
+                    </p>
+                </div>
+
+                <!-- Ticket Mode Switch (Individu vs Rombongan) -->
+                <div class="flex justify-center mb-10">
+                    <div class="inline-flex p-1.5 rounded-full border royal-glass">
+                        <button type="button" id="tabIndividu"
+                            class="ticket-tab is-active px-6 py-2.5 rounded-full text-sm font-medium transition-all">
+                            🎟️ Tiket Personal &amp; Keluarga
+                        </button>
+                        <button type="button" id="tabGroup"
+                            class="ticket-tab px-6 py-2.5 rounded-full text-sm font-medium transition-all">
+                            🏫 Paket Sekolah &amp; Gathering
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Individu View -->
+                <div id="panelIndividu" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Ticket Cards (Left 8 cols) -->
+                    <div class="lg:col-span-8 space-y-6">
+                        <div id="ticketCardsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+
+                        <!-- Add-ons Grid -->
+                        <div class="royal-glass rounded-3xl p-6 sm:p-7">
+                            <h3 class="font-editorial font-semibold text-2xl mb-1" style="color: var(--text-primary);">
+                                Pengalaman Tambahan (Opsional)
+                            </h3>
+                            <p class="text-sm mb-5" style="color: var(--text-muted);">
+                                Tambahkan sentuhan istimewa agar hari di kerajaan semakin berkesan.
+                            </p>
+                            <div id="addonsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+                        </div>
+                    </div>
+
+                    <!-- Sticky Summary & WhatsApp Checkout (Right 4 cols) -->
+                    <div class="lg:col-span-4 royal-glass rounded-3xl p-6 sm:p-7 lg:sticky lg:top-28">
+                        <div class="flex items-center justify-between mb-5 pb-4 border-b"
+                            style="border-color: var(--border-subtle);">
+                            <div>
+                                <p class="text-[11px] uppercase tracking-[0.2em]" style="color: var(--accent-gold);">
+                                    Ringkasan Pesanan</p>
+                                <h3 class="font-editorial font-semibold text-2xl" style="color: var(--text-primary);">
+                                    Royal Invoice</h3>
+                            </div>
+                            <span id="dayTypeBadge" class="px-3 py-1 rounded-full text-[11px] font-semibold border"
+                                style="border-color: var(--border-gold); color: var(--accent-gold);">
+                                Weekday
+                            </span>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label for="visitDate" class="block text-xs font-medium uppercase tracking-wider mb-1.5"
+                                    style="color: var(--text-muted);">
+                                    Tanggal Kunjungan
+                                </label>
+                                <input id="visitDate" type="date"
+                                    class="w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none"
+                                    style="background: var(--bg-primary); border-color: var(--border-card); color: var(--text-primary);" />
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label for="qtyAdult"
+                                        class="block text-xs font-medium uppercase tracking-wider mb-1.5"
+                                        style="color: var(--text-muted);">
+                                        Dewasa
+                                    </label>
+                                    <input id="qtyAdult" type="number" min="1" max="50" value="2"
+                                        class="w-full px-4 py-2.5 rounded-xl border text-sm tabular-nums focus:outline-none"
+                                        style="background: var(--bg-primary); border-color: var(--border-card); color: var(--text-primary);" />
+                                </div>
+                                <div>
+                                    <label for="qtyChild"
+                                        class="block text-xs font-medium uppercase tracking-wider mb-1.5"
+                                        style="color: var(--text-muted);">
+                                        Anak (&gt;85 cm)
+                                    </label>
+                                    <input id="qtyChild" type="number" min="0" max="50" value="0"
+                                        class="w-full px-4 py-2.5 rounded-xl border text-sm tabular-nums focus:outline-none"
+                                        style="background: var(--bg-primary); border-color: var(--border-card); color: var(--text-primary);" />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="guestName" class="block text-xs font-medium uppercase tracking-wider mb-1.5"
+                                    style="color: var(--text-muted);">
+                                    Nama Pemesan
+                                </label>
+                                <input id="guestName" type="text" placeholder="Contoh: Bunda Rania"
+                                    class="w-full px-4 py-2.5 rounded-xl border text-sm focus:outline-none"
+                                    style="background: var(--bg-primary); border-color: var(--border-card); color: var(--text-primary);" />
+                            </div>
+                        </div>
+
+                        <!-- Calculation Breakdown -->
+                        <div class="mt-6 pt-5 border-t space-y-2 text-sm" style="border-color: var(--border-subtle);">
+                            <div class="flex justify-between">
+                                <span style="color: var(--text-secondary);" id="summaryTicketLabel">All-In Wonder Pass
+                                    (2 org)</span>
+                                <span class="font-medium tabular-nums" style="color: var(--text-primary);"
+                                    id="summaryTicketSubtotal">Rp250.000</span>
+                            </div>
+                            <div class="flex justify-between hidden" id="summaryAddonRow">
+                                <span style="color: var(--text-secondary);">Tambahan / Add-on</span>
+                                <span class="font-medium tabular-nums" style="color: var(--text-primary);"
+                                    id="summaryAddonSubtotal">Rp0</span>
+                            </div>
+                            <div class="flex justify-between pt-3 mt-3 border-t text-base font-bold"
+                                style="border-color: var(--border-gold);">
+                                <span style="color: var(--text-primary);">Estimasi Total</span>
+                                <span class="tabular-nums text-gold-foil text-xl"
+                                    id="summaryGrandTotal">Rp250.000</span>
+                            </div>
+                        </div>
+
+                        <button id="btnCheckoutWA" type="button" class="btn-royal-primary w-full mt-6">
+                            <span>Pesan via WhatsApp Concierge</span>
+                            <span aria-hidden="true">→</span>
+                        </button>
+                        <p class="text-[11px] text-center mt-3" style="color: var(--text-muted);">
+                            Tanpa biaya tersembunyi · Pembayaran resmi setelah konfirmasi tanggal.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Group / Corporate View -->
+                <div id="panelGroup" class="hidden grid grid-cols-1 md:grid-cols-2 gap-7 max-w-4xl mx-auto"></div>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+         10. EDITORIAL GALLERY (Day & Night Filter)
+         ==================================================================== -->
+        <section id="gallery" class="border-y"
+            style="padding: var(--section-pad-y) var(--section-pad-x); background: var(--bg-secondary); border-color: var(--border-subtle);">
+            <div class="max-w-[1380px] mx-auto">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 reveal">
+                    <div>
+                        <p class="eyebrow-royal mb-4">Storybook Gallery</p>
+                        <h2 class="font-display font-bold"
+                            style="font-size: var(--text-2xl); color: var(--text-primary);">
+                            Pesona <span class="text-gold-foil">Siang &amp; Malam</span>
+                        </h2>
+                    </div>
+
+                    <div id="galleryFilters" class="flex gap-2">
+                        <button type="button" data-gallery-filter="all"
+                            class="gallery-pill is-active px-4 py-2 rounded-full text-xs font-medium border">Semua</button>
+                        <button type="button" data-gallery-filter="day"
+                            class="gallery-pill px-4 py-2 rounded-full text-xs font-medium border">☀️ Siang</button>
+                        <button type="button" data-gallery-filter="night"
+                            class="gallery-pill px-4 py-2 rounded-full text-xs font-medium border">🌙 Malam</button>
+                    </div>
+                </div>
+
+                <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+         11. ROYAL CULINARY & DINING
+         ==================================================================== -->
+        <section id="dining" style="padding: var(--section-pad-y) var(--section-pad-x);">
+            <div class="max-w-[1380px] mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                    <p class="eyebrow-royal mb-4">Royal Dining</p>
+                    <h2 class="font-display font-bold" style="font-size: var(--text-2xl); color: var(--text-primary);">
+                        Sajian di Balik <span class="text-gold-foil">Kastil</span>
+                    </h2>
+                </div>
+
+                <div id="diningGrid" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+         12. FAQ ACCORDION
+         ==================================================================== -->
+        <section id="faq" class="border-t"
+            style="padding: var(--section-pad-y) var(--section-pad-x); background: var(--bg-secondary); border-color: var(--border-subtle);">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-12 reveal">
+                    <p class="eyebrow-royal mb-4">Visitor Guide</p>
+                    <h2 class="font-display font-bold" style="font-size: var(--text-2xl); color: var(--text-primary);">
+                        Pertanyaan <span class="text-gold-foil">Umum</span>
+                    </h2>
+                </div>
+
+                <div id="faqList" class="space-y-3.5"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================================================================
+       13. LUXURY FOOTER
+       ====================================================================== -->
+    <!-- ====================================================================
+     FOOTER — ROYAL CLOSING CURTAIN
+     ==================================================================== -->
+    <footer id="royalFooter" class="zafira-footer relative overflow-hidden">
+        <!-- Watermark Tipografi Raksasa di Latar Belakang -->
+        <div class="footer-watermark" aria-hidden="true">ZAFIRA</div>
+
+        <!-- Cahaya Emas Halus -->
+        <div class="footer-glow" aria-hidden="true"></div>
+
+        <div class="relative z-10 max-w-[1380px] mx-auto px-6 sm:px-10 lg:px-14 pt-16 sm:pt-20 pb-10">
+            <!-- Baris 1: Royal Invitation Bar -->
+            <div class="footer-invite-bar">
+                <div class="max-w-xl">
+                    <p class="footer-eyebrow">✦ Royal Dispatch</p>
+                    <h3 class="footer-invite-title">
+                        Terima Undangan <em class="italic text-[#f5dfb0]">Parade &amp; Malam Spesial</em>
+                    </h3>
+                    <p class="footer-invite-desc">
+                        Dapatkan jadwal hujan salju tematik, pembukaan wahana baru, dan penawaran tiket lebih awal
+                        langsung ke email Anda.
+                    </p>
+                </div>
+
+                <form id="footerNewsletterForm" class="footer-invite-form" novalidate>
+                    <div class="footer-input-wrap">
+                        <input type="email" id="footerEmailInput" placeholder="nama@emailanda.com"
+                            aria-label="Alamat email untuk undangan kerajaan" required />
+                        <button type="submit" class="footer-invite-btn">
+                            <span>Daftar</span>
+                            <span aria-hidden="true">→</span>
+                        </button>
+                    </div>
+                    <p id="footerNewsletterMsg" class="footer-form-msg" aria-live="polite"></p>
+                </form>
+            </div>
+
+            <!-- Garis Emas Pembatas -->
+            <div class="footer-divider"><span>✦</span></div>
+
+            <!-- Baris 2: Konten Utama Footer -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
+                <!-- Kolom Brand -->
+                <div class="md:col-span-5 space-y-5">
+                    <div>
+                        <p class="footer-brand-name">ZAFIRA WONDERLAND</p>
+                        <p class="footer-brand-tagline">Where Fairytales Breathe &amp; Memories Glow.</p>
+                    </div>
+
+                    <p class="footer-address">
+                        Jl. Raya Lembah Mahkota No. 88, Kawasan Wisata Dataran Tinggi, Jawa.
+                        Konsep portofolio premium untuk taman hiburan, kastil dongeng, dan destinasi rekreasi keluarga
+                        di Indonesia.
+                    </p>
+
+                    <!-- Badge Status Operasional -->
+                    <div class="footer-status-pill" id="footerLiveStatus">
+                        <span class="footer-status-dot"></span>
+                        <span>Memeriksa jam operasional...</span>
+                    </div>
+                </div>
+
+                <!-- Kolom Navigasi -->
+                <div class="md:col-span-3">
+                    <p class="footer-col-title">Jelajahi</p>
+                    <ul class="footer-link-list">
+                        <li><a href="#lands">5 Kerajaan Tematik</a></li>
+                        <li><a href="#park-map">Peta Interaktif</a></li>
+                        <li><a href="#attractions">Katalog Wahana</a></li>
+                        <li><a href="#shows">Parade &amp; Show</a></li>
+                        <li><a href="#tickets">Harga Tiket &amp; Pass</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom Concierge Interaktif -->
+                <div class="md:col-span-4">
+                    <p class="footer-col-title">Concierge</p>
+                    <div class="footer-contact-cards">
+                        <button type="button" class="footer-contact-item" data-copy-text="+62 812-3456-7890"
+                            data-copy-label="Nomor WhatsApp disalin!">
+                            <span class="footer-contact-label">WhatsApp</span>
+                            <span class="footer-contact-value">+62 812-3456-7890</span>
+                            <span class="footer-copy-hint">Salin</span>
+                        </button>
+
+                        <button type="button" class="footer-contact-item" data-copy-text="concierge@zafirawonderland.id"
+                            data-copy-label="Email Concierge disalin!">
+                            <span class="footer-contact-label">Email</span>
+                            <span class="footer-contact-value">concierge@zafirawonderland.id</span>
+                            <span class="footer-copy-hint">Salin</span>
+                        </button>
+
+                        <div class="footer-hours-grid">
+                            <div>
+                                <span class="footer-contact-label">Weekday</span>
+                                <span class="footer-contact-value tabular-nums">09.00 – 18.00 WIB</span>
+                            </div>
+                            <div>
+                                <span class="footer-contact-label">Weekend</span>
+                                <span class="footer-contact-value tabular-nums">08.00 – 21.00 WIB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Baris 3: Copyright + Tombol Kembali ke Atas -->
+            <div class="footer-bottom-bar">
+                <p>© 2026 Zafira Wonderland. All rights reserved.</p>
+
+                <button type="button" id="footerBackToTop" class="footer-top-btn" aria-label="Kembali ke atas">
+                    <span>Ke Puncak Kastil</span>
+                    <span class="footer-top-circle" aria-hidden="true">↑</span>
+                </button>
+
+                <p>
+                    Crafted with magic by
+                    <span class="text-[#f5dfb0] font-medium">Mezzaluna Azzafira</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================================================================
+       14. ATTRACTION DETAIL MODAL
+       ====================================================================== -->
+    <div id="attractionModal" class="modal-backdrop fixed inset-0 flex items-center justify-center p-4 sm:p-6"
+        style="z-index: var(--z-modal); background: var(--surface-overlay); backdrop-filter: blur(8px);"
+        aria-hidden="true">
+        <div class="modal-panel royal-glass rounded-3xl w-full max-w-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="relative h-60 sm:h-72 shrink-0">
+                <img id="modalAttractionImg" src="" alt="" class="w-full h-full object-cover" />
+                <button id="modalAttractionClose" type="button"
+                    class="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center text-white border border-white/30"
+                    style="background: rgba(11, 16, 38, 0.65); backdrop-filter: blur(8px);"
+                    aria-label="Tutup detail wahana">✕</button>
+                <span id="modalAttractionBadge"
+                    class="absolute bottom-4 left-4 px-3.5 py-1 rounded-full text-xs font-semibold bg-amber-300 text-[#1a150b]"></span>
+            </div>
+            <div class="p-6 sm:p-8 overflow-y-auto">
+                <p id="modalAttractionLand" class="text-xs uppercase tracking-[0.22em]"
+                    style="color: var(--accent-gold);"></p>
+                <h3 id="modalAttractionTitle" class="font-display font-bold text-2xl sm:text-3xl mt-1"
+                    style="color: var(--text-primary);"></h3>
+                <p id="modalAttractionDesc" class="text-sm sm:text-base leading-relaxed mt-4"
+                    style="color: var(--text-secondary);"></p>
+
+                <div class="grid grid-cols-3 gap-3 my-6">
+                    <div class="rounded-2xl p-3 border text-center"
+                        style="border-color: var(--border-subtle); background: var(--bg-primary);">
+                        <p class="text-[10px] uppercase tracking-wider" style="color: var(--text-muted);">Tinggi Min.
+                        </p>
+                        <p id="modalAttractionHeight" class="text-xs sm:text-sm font-semibold mt-1"
+                            style="color: var(--text-primary);"></p>
+                    </div>
+                    <div class="rounded-2xl p-3 border text-center"
+                        style="border-color: var(--border-subtle); background: var(--bg-primary);">
+                        <p class="text-[10px] uppercase tracking-wider" style="color: var(--text-muted);">Durasi</p>
+                        <p id="modalAttractionDuration" class="text-xs sm:text-sm font-semibold mt-1"
+                            style="color: var(--text-primary);"></p>
+                    </div>
+                    <div class="rounded-2xl p-3 border text-center"
+                        style="border-color: var(--border-subtle); background: var(--bg-primary);">
+                        <p class="text-[10px] uppercase tracking-wider" style="color: var(--text-muted);">Antrean</p>
+                        <p id="modalAttractionWait" class="text-xs sm:text-sm font-semibold mt-1"
+                            style="color: var(--text-primary);"></p>
+                    </div>
+                </div>
+
+                <div class="rounded-2xl p-4 border text-sm"
+                    style="border-color: var(--border-gold); background: var(--gradient-gold-soft);">
+                    <p class="font-semibold mb-1" style="color: var(--accent-gold);">✨ Tips Terbaik</p>
+                    <p id="modalAttractionTip" style="color: var(--text-primary);"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+       15. GALLERY LIGHTBOX
+       ====================================================================== -->
+    <div id="galleryLightbox" class="modal-backdrop fixed inset-0 flex items-center justify-center p-4"
+        style="z-index: var(--z-lightbox); background: rgba(6, 10, 26, 0.92); backdrop-filter: blur(10px);"
+        aria-hidden="true">
+        <button id="lightboxClose" type="button"
+            class="absolute top-6 right-6 w-11 h-11 rounded-full border border-white/30 text-white flex items-center justify-center hover:bg-white/10"
+            aria-label="Tutup foto">✕</button>
+        <figure class="max-w-4xl w-full text-center">
+            <img id="lightboxImg" src="" alt=""
+                class="w-full max-h-[76vh] object-contain rounded-2xl mx-auto shadow-2xl" />
+            <figcaption class="mt-4 text-amber-100">
+                <span id="lightboxTitle" class="font-editorial text-2xl block"></span>
+                <span id="lightboxLand" class="text-xs uppercase tracking-[0.22em] text-amber-300/80"></span>
+            </figcaption>
+        </figure>
+    </div>
+
+    <!-- ======================================================================
+       SCRIPTS (Modular ES6 Order)
+       ====================================================================== -->
+    <script src="js/data.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/atmosphere.js"></script>
+    <script src="js/interactions.js"></script>
+    <script src="js/booking-engine.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,283 @@
+/* ==========================================================================
+   ZAFIRA WONDERLAND — MOTION & ENCHANTMENT ANIMATIONS
+   Crafted for silky 60fps performance
+   ========================================================================== */
+
+@keyframes shimmerFoil {
+    0% {
+        background-position: 0% center;
+    }
+
+    50% {
+        background-position: 100% center;
+    }
+
+    100% {
+        background-position: 0% center;
+    }
+}
+
+@keyframes floatGentle {
+
+    0%,
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(1.2deg);
+    }
+}
+
+@keyframes pulseRing {
+    0% {
+        transform: scale(0.75);
+        opacity: 0.7;
+    }
+
+    70% {
+        transform: scale(1.9);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1.9);
+        opacity: 0;
+    }
+}
+
+@keyframes twinkleStar {
+
+    0%,
+    100% {
+        opacity: 0.25;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.25);
+    }
+}
+
+@keyframes driftCloud {
+    0% {
+        transform: translateX(-8%);
+    }
+
+    50% {
+        transform: translateX(8%);
+    }
+
+    100% {
+        transform: translateX(-8%);
+    }
+}
+
+@keyframes crestSpinSlow {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 32px, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes gateSplitLeft {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-102%);
+    }
+}
+
+@keyframes gateSplitRight {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(102%);
+    }
+}
+
+@keyframes lanternGlow {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 0 10px rgba(245, 208, 120, 0.35));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 22px rgba(245, 208, 120, 0.75));
+    }
+}
+
+/* Scroll Reveal Utilities */
+.reveal {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+    transition:
+        opacity 0.85s var(--ease-royal),
+        transform 0.85s var(--ease-royal);
+    will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+.reveal-scale {
+    opacity: 0;
+    transform: scale(0.95);
+    transition:
+        opacity 0.75s var(--ease-royal),
+        transform 0.75s var(--ease-royal);
+}
+
+.reveal-scale.is-visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.delay-1 {
+    transition-delay: 80ms;
+}
+
+.delay-2 {
+    transition-delay: 160ms;
+}
+
+.delay-3 {
+    transition-delay: 240ms;
+}
+
+.delay-4 {
+    transition-delay: 320ms;
+}
+
+.delay-5 {
+    transition-delay: 400ms;
+}
+
+.delay-6 {
+    transition-delay: 480ms;
+}
+
+/* Ambient Motion Helpers */
+.animate-float {
+    animation: floatGentle 6.5s ease-in-out infinite;
+}
+
+.animate-twinkle {
+    animation: twinkleStar 3.4s ease-in-out infinite;
+}
+
+.animate-lantern {
+    animation: lanternGlow 4s ease-in-out infinite;
+}
+
+.animate-cloud {
+    animation: driftCloud 26s ease-in-out infinite;
+}
+
+/* Interactive Card Lift */
+.card-lift {
+    transition:
+        transform var(--dur-normal) var(--ease-royal),
+        box-shadow var(--dur-normal) var(--ease-royal),
+        border-color var(--dur-fast) var(--ease-royal);
+}
+
+.card-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-float), var(--shadow-theme-glow);
+}
+
+/* Preloader Gate States */
+.preloader-gate.is-opening .gate-left {
+    animation: gateSplitLeft 1.15s var(--ease-magic) forwards;
+}
+
+.preloader-gate.is-opening .gate-right {
+    animation: gateSplitRight 1.15s var(--ease-magic) forwards;
+}
+
+.preloader-gate.is-done {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+/* Modal & Lightbox Transitions */
+.modal-backdrop {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-fast) var(--ease-royal);
+}
+
+.modal-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-panel {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+    transition:
+        opacity var(--dur-normal) var(--ease-royal),
+        transform var(--dur-normal) var(--ease-royal);
+}
+
+.modal-backdrop.is-open .modal-panel {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal,
+    .reveal-scale {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}

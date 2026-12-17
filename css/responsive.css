@@ -1,0 +1,204 @@
+/* ==========================================================================
+   ZAFIRA WONDERLAND — RESPONSIVE REFINEMENTS (css/responsive.css)
+   Ensures flagship luxury polish across tablet, mobile & ultra-wide screens
+   ========================================================================== */
+
+/* ==========================================================================
+   LUXURY POLISH OVERRIDES — AGENCY-LEVEL UPGRADE
+   ========================================================================== */
+
+/* 1. Perbaiki position: sticky agar Royal Invoice selalu menempel mulus */
+body {
+    overflow-x: clip !important;
+}
+
+/* 2. Jadikan Royal Castle Courtyard kartu FEATURED (menutup lubang grid 5 kartu) */
+@media (min-width: 1024px) {
+    #landsGrid article:first-child {
+        grid-column: span 2 / span 2;
+        background: linear-gradient(135deg,
+                rgba(255, 253, 249, 0.96) 0%,
+                rgba(244, 232, 206, 0.85) 100%);
+        border-color: var(--border-gold);
+    }
+
+    [data-theme="twilight"] #landsGrid article:first-child,
+    [data-theme="dusk"] #landsGrid article:first-child {
+        background: linear-gradient(135deg,
+                rgba(24, 34, 72, 0.92) 0%,
+                rgba(48, 38, 22, 0.72) 100%);
+    }
+}
+
+/* 3. Rapikan 5 tombol filter wahana agar selalu 1 baris rapi */
+#attractionFilters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+#attractionFilters::-webkit-scrollbar {
+    display: none;
+}
+
+#attractionFilters .filter-pill {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* 4. Kontras Sinematik: buat section Parade & Galeri selalu bernuansa Malam Magis */
+#shows {
+    background: radial-gradient(circle at 20% 20%,
+            rgba(229, 193, 112, 0.14) 0%,
+            transparent 48%),
+        linear-gradient(180deg, #0b1026 0%, #121a3a 100%) !important;
+    color: #f7f3e8;
+}
+
+#shows h2,
+#shows h3 {
+    color: #f7f3e8 !important;
+}
+
+#shows p {
+    color: #c9d2ea !important;
+}
+
+#shows article.royal-glass {
+    background: rgba(20, 29, 62, 0.76);
+    border-color: rgba(229, 193, 112, 0.25);
+}
+
+/* 5. Haluskan proporsi tipografi judul agar tidak terasa terlalu renggang */
+h2.font-display,
+h3.font-display {
+    font-family: var(--font-editorial) !important;
+    letter-spacing: 0.01em;
+}
+
+/* --------------------------------------------------------------------------
+   1. ULTRA-WIDE DESKTOP (>= 1536px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1536px) {
+    :root {
+        --section-pad-y: 9rem;
+    }
+
+    #hero .arch-frame {
+        max-width: 500px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   2. TABLET & SMALL LAPTOP (<= 1024px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+    :root {
+        --nav-height: 74px;
+        --section-pad-y: clamp(3.75rem, 7vw, 5.5rem);
+    }
+
+    #hero {
+        min-height: auto;
+        padding-top: 7.25rem;
+        padding-bottom: 4.5rem;
+    }
+
+    #hero .arch-frame {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    #park-map .royal-glass {
+        min-height: auto;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   3. MOBILE (<= 640px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+    :root {
+        --nav-height: 68px;
+        --section-pad-x: 1.1rem;
+        --section-pad-y: 3.5rem;
+    }
+
+    #hero {
+        padding-top: 6.25rem;
+        padding-bottom: 3.75rem;
+    }
+
+    .eyebrow-royal::before,
+    .eyebrow-royal::after {
+        width: 18px;
+    }
+
+    /* Keep floating next-show card neatly anchored inside mobile viewport */
+    #hero .animate-float {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        margin: -1.5rem auto 0;
+        max-width: 260px;
+        text-align: center;
+    }
+
+    /* Compact interactive map pin touch targets */
+    #mapPinsContainer [data-map-pin] {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        justify-content: center;
+        border-width: 2px;
+    }
+
+    /* Full-width filter pills scroll smoothly without ugly wrapping */
+    #attractionFilters,
+    #galleryFilters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    #attractionFilters::-webkit-scrollbar,
+    #galleryFilters::-webkit-scrollbar {
+        display: none;
+    }
+
+    #attractionFilters .filter-pill,
+    #galleryFilters .gallery-pill {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    /* Ticket switch tabs stay comfortable on narrow screens */
+    #tabIndividu,
+    #tabGroup {
+        padding: 0.65rem 1rem;
+        font-size: 0.78rem;
+    }
+
+    /* Modal padding polish on small devices */
+    #attractionModal .modal-panel {
+        border-radius: var(--radius-lg);
+        max-height: 92vh;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   4. VERY SMALL DEVICES (<= 380px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 380px) {
+    #hero h1 {
+        font-size: 2.35rem;
+    }
+
+    .btn-royal-primary,
+    .btn-royal-ghost {
+        padding: 0.85rem 1.35rem;
+        font-size: 0.84rem;
+    }
+}
